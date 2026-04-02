@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>UniVote — University Electoral Commission</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div class="cursor-dot" id="dot"></div>
+  <div class="cursor-ring" id="ring"></div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Uni<span>Vote</span></div>
+    <ul class="nav-links">
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#" class="nav-cta" id="loginBtn">→ Login</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-diagonal"></div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">Electoral Commission · 2024–2025</div>
+      <h1>Your <em>Vote</em><br>Shapes the<br>University</h1>
+      <p>A secure, transparent digital voting platform built for campus democracy. Elect your student leaders with confidence, integrity, and ease.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn-primary" id="voteBtn">
+          <span>Cast Your Vote</span>
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+        <a href="#how" class="btn-ghost">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" d="M10 15l2-2V9"/><circle cx="12" cy="7" r=".5" fill="currentColor"/></svg>
+          Learn more
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div style="position:relative;">
+        <!-- Floating stat chips -->
+        <div class="stat-chip stat-chip-1">
+          <div class="stat-chip-val">98.4%</div>
+          <div class="stat-chip-label">Uptime SLA</div>
+        </div>
+        <div class="stat-chip stat-chip-2">
+          <div class="stat-chip-val">12k+</div>
+          <div class="stat-chip-label">Votes Cast</div>
+        </div>
+
+        <div class="vote-card">
+          <div class="vote-card-header">
+            <div class="vote-card-title">SRC Presidential Race</div>
+            <div class="live-dot">LIVE</div>
+          </div>
+
+          <div class="candidate">
+            <div class="cand-avatar" style="background:rgba(201,168,76,0.15);color:var(--gold);">A</div>
+            <div class="cand-info">
+              <div class="cand-name">Amara Okafor</div>
+              <div class="cand-role">Faculty of Sciences</div>
+            </div>
+            <div class="cand-bar-wrap">
+              <div class="cand-bar-label">42%</div>
+              <div class="cand-bar"><div class="cand-bar-fill" style="width:42%"></div></div>
+            </div>
+          </div>
+
+          <div class="candidate">
+            <div class="cand-avatar" style="background:rgba(26,58,143,0.3);color:#7fa0e0;">K</div>
+            <div class="cand-info">
+              <div class="cand-name">Kwame Asante</div>
+              <div class="cand-role">Faculty of Arts</div>
+            </div>
+            <div class="cand-bar-wrap">
+              <div class="cand-bar-label">35%</div>
+              <div class="cand-bar"><div class="cand-bar-fill" style="width:35%;background:linear-gradient(90deg,#3a6fd8,#7fa0e0)"></div></div>
+            </div>
+          </div>
+
+          <div class="candidate">
+            <div class="cand-avatar" style="background:rgba(232,72,85,0.15);color:#e84855;">Z</div>
+            <div class="cand-info">
+              <div class="cand-name">Zara Mensah</div>
+              <div class="cand-role">Faculty of Law</div>
+            </div>
+            <div class="cand-bar-wrap">
+              <div class="cand-bar-label">23%</div>
+              <div class="cand-bar"><div class="cand-bar-fill" style="width:23%;background:linear-gradient(90deg,#e84855,#f08090)"></div></div>
+            </div>
+          </div>
+
+          <div class="vote-footer">
+            <div class="vote-count">
+              <strong id="voteCounter">4,721</strong>
+              Votes recorded
+            </div>
+            <div class="vote-badge">SRC 2025</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS STRIP -->
+  <div class="stats-strip reveal">
+    <div class="stat-item">
+      <div class="stat-num"><span id="s1">0</span><span>+</span></div>
+      <div class="stat-label">Registered Voters</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num"><span id="s2">0</span></div>
+      <div class="stat-label">Active Elections</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num"><span id="s3">0</span><span>%</span></div>
+      <div class="stat-label">Avg. Participation</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num"><span id="s4">0</span></div>
+      <div class="stat-label">Candidates Running</div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" id="how">
+    <div class="section-header reveal">
+      <div>
+        <div class="section-tag">// Process</div>
+        <div class="section-title">Four steps to<br>cast your ballot</div>
+      </div>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step reveal" style="transition-delay:0.1s">
+        <div class="step-num">01</div>
+        <div class="step-icon">🔐</div>
+        <h3>Verify Identity</h3>
+        <p>Authenticate with your student ID and university credentials. Our system ensures only enrolled students can vote.</p>
+      </div>
+      <div class="step reveal" style="transition-delay:0.2s">
+        <div class="step-num">02</div>
+        <div class="step-icon">🗳️</div>
+        <h3>Browse Candidates</h3>
+        <p>Review candidate profiles, manifestos, and faculty affiliations before making your informed choice.</p>
+      </div>
+      <div class="step reveal" style="transition-delay:0.3s">
+        <div class="step-num">03</div>
+        <div class="step-icon">✅</div>
+        <h3>Cast Your Vote</h3>
+        <p>Select your preferred candidate and confirm. Your vote is encrypted end-to-end and cannot be tampered with.</p>
+      </div>
+      <div class="step reveal" style="transition-delay:0.4s">
+        <div class="step-num">04</div>
+        <div class="step-icon">📊</div>
+        <h3>Track Results</h3>
+        <p>Watch live results as they update. Full audit trail available to all stakeholders after polls close.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section features" id="features">
+    <div class="features-grid">
+      <div class="reveal">
+        <div class="section-tag">// Security & Trust</div>
+        <div class="section-title" style="margin-bottom:40px;">Built on integrity,<br>designed for all</div>
+        <div class="features-list">
+          <div class="feature-item">
+            <div class="feature-icon">🔒</div>
+            <div>
+              <div class="feature-title">End-to-End Encryption</div>
+              <div class="feature-desc">Every ballot is encrypted from submission to counting. Zero-knowledge proofs ensure votes remain private yet verifiable.</div>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">👤</div>
+            <div>
+              <div class="feature-title">Biometric Verification</div>
+              <div class="feature-desc">Multi-factor authentication prevents duplicate voting while preserving ballot anonymity.</div>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">📱</div>
+            <div>
+              <div class="feature-title">Vote Anywhere, Anytime</div>
+              <div class="feature-desc">Fully mobile-responsive. Students can vote from lecture halls, dorms, or off-campus locations.</div>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🔍</div>
+            <div>
+              <div class="feature-title">Full Audit Trail</div>
+              <div class="feature-desc">Complete transparency post-election. Every action is logged and available to the electoral commission.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal" style="transition-delay:0.2s">
+        <div class="results-mockup">
+          <div class="rm-header">
+            <span>Faculty Rep Elections</span>
+            <span class="live-dot">LIVE</span>
+          </div>
+          <div id="rmBars"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-bg"></div>
+    <div class="cta-border"></div>
+    <div class="cta-content reveal">
+      <div class="section-tag">// Your Voice Matters</div>
+      <h2>Democracy starts<br>with <em>you</em></h2>
+      <p>Elections are open now. Don't let your voice go unheard — every single vote shapes your university's future.</p>
+      <div class="cta-actions">
+        <a href="#" class="btn-primary" id="voteBtn2">
+          <span>Register & Vote</span>
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+        <a href="#" class="btn-ghost">View Candidates →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>
+      <div class="footer-logo">Uni<span>Vote</span></div>
+      <div class="footer-tagline">University Electoral Commission · Digital Platform</div>
+    </div>
+    <ul class="footer-links">
+      <li><a href="#">About</a></li>
+      <li><a href="#">Help Center</a></li>
+      <li><a href="#">Privacy Policy</a></li>
+      <li><a href="#">Terms</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <div class="footer-copy">© 2025 UniVote. All rights reserved.</div>
+  </footer>
+
+  <!-- MODAL
+  <div class="modal-overlay" id="modal">
+    <div class="modal">
+      <button class="modal-close" id="closeModal">✕</button>
+      <h2>Welcome Back</h2>
+      <p>Log in with your university credentials to access the voting portal.</p>
+      <div class="form-group">
+        <label>Student ID</label>
+        <input type="text" id="matricNo" placeholder="e.g. STU-2024-00123" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="password" placeholder="University portal password" />
+      </div>
+      <button id="loginSubmit" class="btn-primary" style="display:flex">
+  <span>Login & Vote</span>
+  <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+  </svg>
+</button>
+    </div>
+  </div> -->
+  <!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="modal-close" id="closeModal" type="button">✕</button>
+    <h2>Welcome</h2>
+    <p>Register or log in with your matric number and password.</p>
+
+    <div id="authMessage" class="auth-message"></div>
+
+    <div class="form-group">
+      <label>Matric Number</label>
+      <input type="text" id="matricNo" placeholder="e.g. STU-2024-00123" />
+    </div>
+
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="password" placeholder="Enter password" />
+    </div>
+
+    <div class="auth-actions">
+      <button id="loginSubmit" class="btn-primary" type="button">
+        <span>Login</span>
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+        </svg>
+      </button>
+
+      <button id="registerSubmit" class="btn-secondary" type="button">
+        <span>Register</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+  <script src = "script.js"> </script>
+</body>
+</html>

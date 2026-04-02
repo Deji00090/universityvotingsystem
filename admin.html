@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>UniVote Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="admin.css"/>
+</head>
+<body>
+  <div class="cursor-dot" id="dot"></div>
+  <div class="cursor-ring" id="ring"></div>
+
+  <nav>
+    <div class="nav-logo">Uni<span>Vote</span></div>
+
+    <ul class="nav-links">
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#setup">Setup</a></li>
+      <li><a href="#manage">Manage</a></li>
+      <li><a href="#results">Results</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <div class="admin-badge" id="adminBadge">Admin</div>
+      <button id="logoutBtn" class="nav-cta logout-btn" type="button">Logout</button>
+    </div>
+  </nav>
+
+  <section class="admin-hero" id="overview">
+    <div class="admin-hero-bg"></div>
+    <div class="admin-hero-grid"></div>
+    <div class="admin-hero-diagonal"></div>
+
+    <div class="admin-hero-content">
+      <div class="hero-eyebrow">Election Command Center · Admin</div>
+      <h1>Control the<br><em>Election</em><br>Experience</h1>
+      <p>Create sessions, manage positions, register candidates, activate or close elections, and review results from one premium dashboard.</p>
+
+      <div class="hero-actions">
+        <a href="#setup" class="btn-primary">
+          <span>Create Election</span>
+        </a>
+        <a href="#results" class="btn-ghost">View Results</a>
+      </div>
+    </div>
+
+    <div class="admin-hero-panel">
+      <div class="hero-panel-card">
+        <div class="hero-panel-header">
+          <div class="hero-panel-title">Election Operations</div>
+          <div class="live-dot">LIVE</div>
+        </div>
+
+        <div class="hero-panel-metric">
+          <span>Active Elections</span>
+          <strong id="heroActiveElections">0</strong>
+        </div>
+
+        <div class="hero-panel-metric">
+          <span>Total Positions</span>
+          <strong id="heroTotalPositions">0</strong>
+        </div>
+
+        <div class="hero-panel-metric">
+          <span>Registered Candidates</span>
+          <strong id="heroTotalCandidates">0</strong>
+        </div>
+
+        <div class="hero-panel-footer">
+          <div class="vote-badge">ADMIN</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-strip">
+    <div class="stat-item">
+      <div class="stat-num" id="statsElectionSessions">0</div>
+      <div class="stat-label">Election Sessions</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" id="statsOpenPositions">0</div>
+      <div class="stat-label">Open Positions</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" id="statsCandidates">0</div>
+      <div class="stat-label">Candidates</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" id="statsClosedElections">0</div>
+      <div class="stat-label">Closed Elections</div>
+    </div>
+  </div>
+
+  <section class="section" id="setup">
+    <div class="section-header">
+      <div>
+        <div class="section-tag">// Setup</div>
+        <div class="section-title">Manage elections</div>
+      </div>
+    </div>
+
+    <div id="adminMessage" class="admin-message"></div>
+
+    <div class="dashboard-grid">
+      <div class="glass-card featured-card">
+        <div class="card-topline"></div>
+        <div class="card-label">Election Builder</div>
+        <h3>Create Election</h3>
+
+        <div class="form-group">
+          <label>Session Name</label>
+          <input type="text" id="sessionName" placeholder="e.g. 2025/2026 SRC Election" />
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Start Date</label>
+            <input type="datetime-local" id="startDate" />
+          </div>
+
+          <div class="form-group">
+            <label>End Date</label>
+            <input type="datetime-local" id="endDate" />
+          </div>
+        </div>
+
+        <button id="createElectionBtn" class="btn-primary full-btn" type="button">
+          <span>Create Election</span>
+        </button>
+      </div>
+
+      <div class="glass-card side-card">
+        <div class="card-topline"></div>
+        <div class="card-label">Overview</div>
+        <h3>Admin Notes</h3>
+        <p class="card-copy">
+          Create an election, add positions, add candidates, activate voting, then deactivate the election when polls close. Once closed, results can be viewed by admin.
+        </p>
+
+        <div class="mini-info-list">
+          <div class="mini-info-item">
+            <span class="mini-title">Step 1</span>
+            <span class="mini-desc">Create election session</span>
+          </div>
+          <div class="mini-info-item">
+            <span class="mini-title">Step 2</span>
+            <span class="mini-desc">Add positions</span>
+          </div>
+          <div class="mini-info-item">
+            <span class="mini-title">Step 3</span>
+            <span class="mini-desc">Add candidates</span>
+          </div>
+          <div class="mini-info-item">
+            <span class="mini-title">Step 4</span>
+            <span class="mini-desc">Activate, then close and review results</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-grid" style="margin-top: 28px;">
+      <div class="glass-card featured-card">
+        <div class="card-topline"></div>
+        <div class="card-label">Position Builder</div>
+        <h3>Create Position</h3>
+
+        <div class="form-group">
+          <label>Select Election</label>
+          <select id="positionElectionID">
+            <option value="">Select an election</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Position Name</label>
+          <input type="text" id="positionName" placeholder="e.g. President" />
+        </div>
+
+        <div class="form-group">
+          <label>Position Description</label>
+          <input type="text" id="positionDescription" placeholder="e.g. Leads the student union" />
+        </div>
+
+        <button id="createPositionBtn" class="btn-primary full-btn" type="button">
+          <span>Create Position</span>
+        </button>
+      </div>
+
+      <div class="glass-card featured-card">
+        <div class="card-topline"></div>
+        <div class="card-label">Candidate Builder</div>
+        <h3>Create Candidate</h3>
+
+        <div class="form-group">
+          <label>Select Election</label>
+          <select id="candidateElectionID">
+            <option value="">Select an election</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Select Position</label>
+          <select id="candidatePositionID">
+            <option value="">Select a position</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Candidate Name</label>
+          <input type="text" id="candidateName" placeholder="e.g. John Doe" />
+        </div>
+
+        <button id="createCandidateBtn" class="btn-primary full-btn" type="button">
+          <span>Create Candidate</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-dark" id="manage">
+    <div class="section-header">
+      <div>
+        <div class="section-tag">// Management</div>
+        <div class="section-title">Existing elections</div>
+      </div>
+      <button id="loadElectionsBtn" class="btn-ghost btn-ghost-solid" type="button">Refresh Data</button>
+    </div>
+
+    <div id="electionsList" class="elections-grid">
+      <div class="empty-state-card">
+        <div class="empty-state-title">No elections loaded yet</div>
+        <div class="empty-state-copy">Click refresh or create a new election to begin.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="results">
+    <div class="section-header">
+      <div>
+        <div class="section-tag">// Results</div>
+        <div class="section-title">Closed election results</div>
+      </div>
+    </div>
+
+    <div id="resultsContainer" class="results-grid">
+      <div class="empty-state-card">
+        <div class="empty-state-title">No results selected</div>
+        <div class="empty-state-copy">Deactivate an election first, then click “View Results” on that election card.</div>
+      </div>
+    </div>
+  </section>
+
+  <script src="admin.js"></script>
+</body>
+</html>

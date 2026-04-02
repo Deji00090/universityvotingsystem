@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>UniVote — Voter Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="vote.css" />
+</head>
+<body>
+  <div class="cursor-dot" id="dot"></div>
+  <div class="cursor-ring" id="ring"></div>
+
+  <nav>
+    <div class="nav-logo">Uni<span>Vote</span></div>
+    <div class="nav-right">
+      <div class="user-badge" id="userBadge">Voter</div>
+      <button id="logoutBtn" class="logout-btn" type="button">Logout</button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-diagonal"></div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">University Electoral Commission · Voter Portal</div>
+      <h1>Cast your <em>vote</em><br>while polls are open,<br>view results after closure.</h1>
+      <p>Active elections are open for voting. Once an election is closed by the admin, results become available for voters to view.</p>
+
+      <div class="hero-actions">
+        <a href="#electionsSection" class="btn-primary">
+          <span>View Elections</span>
+        </a>
+        <a href="#resultsSection" class="btn-ghost">Closed Election Results</a>
+      </div>
+    </div>
+
+    <div class="hero-panel">
+      <div class="hero-panel-card">
+        <div class="hero-panel-header">
+          <div class="hero-panel-title">Voting Overview</div>
+          <div class="live-dot">LIVE</div>
+        </div>
+
+        <div class="hero-panel-metric">
+          <span>Active Elections</span>
+          <strong id="activeElectionCount">0</strong>
+        </div>
+
+        <div class="hero-panel-metric">
+          <span>Open Positions</span>
+          <strong id="activePositionCount">0</strong>
+        </div>
+
+        <div class="hero-panel-metric">
+          <span>Closed Elections</span>
+          <strong id="closedElectionCount">0</strong>
+        </div>
+
+        <div class="hero-panel-footer">
+          <div class="vote-badge">VOTER</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-strip">
+    <div class="stat-item">
+      <div class="stat-num" id="statsElectionCount">0</div>
+      <div class="stat-label">Active Elections</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" id="statsPositionsCount">0</div>
+      <div class="stat-label">Open Positions</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" id="statsClosedCount">0</div>
+      <div class="stat-label">Closed Elections</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">100<span>%</span></div>
+      <div class="stat-label">Secure Voting</div>
+    </div>
+  </div>
+
+  <section class="section" id="electionsSection">
+    <div id="voterMessage" class="message"></div>
+
+    <div class="section-header">
+      <div>
+        <div class="section-tag">// Elections</div>
+        <div class="section-title">Available elections</div>
+      </div>
+      <button id="refreshElectionsBtn" class="btn-ghost btn-ghost-solid" type="button">Refresh</button>
+    </div>
+
+    <div id="electionsList" class="elections-grid">
+      <div class="empty-state-card">
+        <div class="empty-state-title">Loading elections...</div>
+        <div class="empty-state-copy">Please wait while we prepare the latest election data.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-dark">
+    <div class="section-header">
+      <div>
+        <div class="section-tag">// Voting</div>
+        <div class="section-title">Cast your vote</div>
+      </div>
+    </div>
+
+    <div id="selectedElectionBox" class="selected-election" style="display:none;"></div>
+
+    <div id="positionsContainer" class="positions-grid">
+      <div class="empty-state-card">
+        <div class="empty-state-title">No election selected</div>
+        <div class="empty-state-copy">Choose an active election above to view positions and candidates.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="resultsSection">
+    <div class="section-header">
+      <div>
+        <div class="section-tag">// Results</div>
+        <div class="section-title">Closed election results</div>
+      </div>
+    </div>
+
+    <div id="resultsContainer" class="results-grid">
+      <div class="empty-state-card">
+        <div class="empty-state-title">No results selected</div>
+        <div class="empty-state-copy">Closed elections will show a “View Results” button. Active elections will not.</div>
+      </div>
+    </div>
+  </section>
+
+  <script src="vote.js"></script>
+</body>
+</html>
